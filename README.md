@@ -2,6 +2,8 @@
 
 An interactive SPARQL shell for local RDF files, in the spirit of sqlite3 and irb.
 
+![A sparq session: completing a query, its result table, and an unknown-prefix error](demo.gif)
+
 sparqlite opens a Turtle file and drops you into a SPARQL prompt — no server,
 no configuration. Queries are syntax-highlighted as you type, and keywords,
 variables, and the terms in your data are completed. Prefixes declared in the
