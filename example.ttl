@@ -1,0 +1,8 @@
+@prefix : <http://example.org/> .
+
+:ArnoldSchwarzenegger :starredIn :TheTerminator, :Commando, :Predator, :TotalRecall .
+
+:TheTerminator :releasedIn 1984 .
+:Commando :releasedIn 1985 .
+:Predator :releasedIn 1987 .
+:TotalRecall :releasedIn 1990 .

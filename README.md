@@ -11,13 +11,14 @@ file are available automatically, results are printed as aligned tables, and
 history is kept across sessions.
 
 ```
-$ sparqlite tell.ttl
-sparql> SELECT ?film WHERE { :JamesDean :playedIn ?film };
+$ sparqlite example.ttl
+sparql> SELECT ?film WHERE { :ArnoldSchwarzenegger :starredIn ?film };
 film
--------------------
-:Giant
-:EastOfEden
-:RebelWithoutaCause
+--------------
+:TheTerminator
+:Commando
+:Predator
+:TotalRecall
 ```
 
 ## Installation
