@@ -54,3 +54,7 @@ same prefix differently, the first file given wins. A `FILE` may also be an
 - Type `.exit` or press Ctrl-D to quit.
 - History is saved to `~/.sparql_history`.
 - Colors are turned off when the output is not a terminal or `NO_COLOR` is set.
+
+## License
+
+[MIT](LICENSE)

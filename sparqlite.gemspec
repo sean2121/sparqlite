@@ -11,9 +11,15 @@ Gem::Specification.new do |spec|
     server and no configuration. Queries are syntax-highlighted as you type,
     and keywords, variables, and the terms in your data are completed.
   DESC
+  spec.homepage = 'https://github.com/sean2121/sparqlite'
+  spec.license = 'MIT'
+  spec.metadata = {
+    'source_code_uri' => spec.homepage,
+    'bug_tracker_uri' => "#{spec.homepage}/issues"
+  }
   spec.required_ruby_version = '>= 3.0'
 
-  spec.files = Dir['lib/**/*.rb', 'exe/*', 'README.md']
+  spec.files = Dir['lib/**/*.rb', 'exe/*', 'README.md', 'LICENSE']
   spec.bindir = 'exe'
   spec.executables = %w[sparqlite sparq]
 
