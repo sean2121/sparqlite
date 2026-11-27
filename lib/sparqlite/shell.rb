@@ -56,15 +56,20 @@ module Sparqlite
     HISTORY_FILE = File.expand_path('~/.sparql_history')
     HISTORY_MAX = 1000
 
-    def initialize(path)
+    # All files are loaded into one graph. Blank nodes stay separate per
+    # file even when two files use the same label.
+    def initialize(paths)
       @prefixes = {}
       @graph = RDF::Graph.new
-      RDF::Reader.open(path) do |reader|
-        @graph << reader
-        # The empty prefix (":") is stored under nil.
-        reader.prefixes.each { |name, ns| @prefixes[name.to_s] = ns.to_s }
+      Array(paths).each do |path|
+        RDF::Reader.open(path) do |reader|
+          @graph << reader
+          # The empty prefix (":") is stored under nil. When files disagree
+          # on a prefix, the first file given wins.
+          reader.prefixes.each { |name, ns| @prefixes[name.to_s] ||= ns.to_s }
+        end
       end
-      # The file's prefixes come first so they win, both by name and when
+      # The files' prefixes come first so they win, both by name and when
       # two prefixes share a namespace.
       @prefixes = @prefixes.merge(DEFAULT_PREFIXES) { |_, from_file, _| from_file }
       # Longest namespace first, for format_term.

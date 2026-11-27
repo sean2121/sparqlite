@@ -27,12 +27,15 @@ gem install sparqlite
 ## Usage
 
 ```
-sparqlite FILE
+sparqlite FILE...
 ```
 
 The same command is also installed under the shorter name `sparq`.
 
-`FILE` may also be an `http://` or `https://` URL of an RDF file.
+Several files are loaded into one graph and queried together, for example
+`sparq people.ttl films.ttl` or `sparq data/*.ttl`. When files declare the
+same prefix differently, the first file given wins. A `FILE` may also be an
+`http://` or `https://` URL of an RDF file.
 
 - End a statement with `;`. A statement may span several lines.
 - Press Tab to complete keywords, `?variables` already used in the statement,

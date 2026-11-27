@@ -4,7 +4,7 @@ require 'sparqlite'
 
 # Also run as "sparq", so messages use the name it was started with.
 program = File.basename($PROGRAM_NAME)
-usage = "Usage: #{program} FILE"
+usage = "Usage: #{program} FILE..."
 
 case ARGV[0]
 when nil
@@ -12,15 +12,16 @@ when nil
   exit 1
 when '-h', '--help'
   puts usage
-  puts 'Open an RDF file and start an interactive SPARQL prompt.'
+  puts 'Open one or more RDF files and start an interactive SPARQL prompt.'
   puts 'End a statement with ";". Type ".exit" or press Ctrl-D to quit.'
 when '-v', '--version'
   puts Sparqlite::VERSION
 else
   # A URL is fetched by the reader, so only local paths are checked here.
-  unless ARGV[0].match?(%r{\Ahttps?://}) || File.file?(ARGV[0])
-    warn "#{program}: no such file: #{ARGV[0]}"
+  missing = ARGV.reject { |path| path.match?(%r{\Ahttps?://}) || File.file?(path) }
+  unless missing.empty?
+    missing.each { |path| warn "#{program}: no such file: #{path}" }
     exit 1
   end
-  Sparqlite::Shell.new(ARGV[0]).start
+  Sparqlite::Shell.new(ARGV).start
 end
