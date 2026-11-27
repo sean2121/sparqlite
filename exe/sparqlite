@@ -1,0 +1,26 @@
+#!/usr/bin/env ruby
+
+require 'sparqlite'
+
+# Also run as "sparq", so messages use the name it was started with.
+program = File.basename($PROGRAM_NAME)
+usage = "Usage: #{program} FILE"
+
+case ARGV[0]
+when nil
+  warn usage
+  exit 1
+when '-h', '--help'
+  puts usage
+  puts 'Open an RDF file and start an interactive SPARQL prompt.'
+  puts 'End a statement with ";". Type ".exit" or press Ctrl-D to quit.'
+when '-v', '--version'
+  puts Sparqlite::VERSION
+else
+  # A URL is fetched by the reader, so only local paths are checked here.
+  unless ARGV[0].match?(%r{\Ahttps?://}) || File.file?(ARGV[0])
+    warn "#{program}: no such file: #{ARGV[0]}"
+    exit 1
+  end
+  Sparqlite::Shell.new(ARGV[0]).start
+end

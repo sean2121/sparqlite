@@ -1,0 +1,4 @@
+#!/usr/bin/env ruby
+
+# Short name for the sparqlite command.
+load File.expand_path('sparqlite', __dir__)

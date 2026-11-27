@@ -1,0 +1,6 @@
+@prefix : <http://example.org/> .
+
+:JamesDean :playedIn :Giant . 
+:JamesDean :playedIn :EastOfEden . 
+:JamesDean :playedIn :RebelWithoutaCause . 
+
